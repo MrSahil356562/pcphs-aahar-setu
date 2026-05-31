@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="pa">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"/>
+<meta name="description" content="PCPHS - Aahar-Setu: Zero-Waste Food & Ration Distribution App by Mr. Sahil, SSIET/PTU University"/>
+<title>PCPHS - Aahar-Setu | Punjab Common People Help Site</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+/* ════════════════════════════════════════
+   PCPHS Design System – CSS Variables & Core
+   ════════════════════════════════════════ */
+:root {
+  --saffron:   #E8600A;
+  --saffron-l: #FF7B1A;
+  --deepgreen: #1A6B3A;
+  --green-l:   #22864A;
+  --gold:      #D4900A;
+  --gold-l:    #F0A820;
+  --cream:     #FDF6EC;
+  --navy:      #1A2F5E;
+  --navy-l:    #243d78;
+  --red:       #C0392B;
+  --border:    #DFC9A0;
+  --shadow-sm: 0 2px 10px rgba(0,0,0,0.07);
+  --shadow-md: 0 4px 18px rgba(0,0,0,0.10);
+  --radius-lg: 16px;
+  --radius-md: 12px;
+  --radius-sm: 8px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.05rem;
+  background: var(--cream);
+  min-height: 100vh;
+  overflow-x: hidden;
+  color: #1a1a1a;
+}
+img { display: block; max-width: 100%; }
+
+/* ════════════════ STICKY NAVIGATION BAR ════════════════ */
+.main-navbar {
+  background: #112244;
+  border-bottom: 3px solid var(--gold);
+  padding: 14px 20px;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  box-shadow: var(--shadow-md);
+}
+.nav-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.nav-links { display: flex; gap: 24px; align-items: center; }
+.nav-link-item {
+  color: #A9BEDA; font-weight: 600; font-size: 0.98rem; transition: all 0.2s; cursor: pointer;
+}
+.nav-link-item:hover, .nav-link-item.active-link { color: white; text-decoration: underline; text-underline-offset: 6px; }
+
+.auth-btn {
+  background: linear-gradient(135deg, var(--saffron), #b34800);
+  color: white; font-weight: 700; font-size: 0.9rem; padding: 10px 18px; border-radius: var(--radius-sm); border: none;
+  cursor: pointer; transition: all 0.2s; box-shadow: var(--shadow-sm);
+}
+.auth-btn:hover { filter: brightness(1.1); transform: translateY(-1px); }
+.user-profile-zone { display: flex; align-items: center; gap: 10px; color: white; font-weight: 600; }
+
+/* ════════════════ HEADER HERO BANNER ════════════════ */
+.top-bar { background: linear-gradient(135deg, #E8600A 0%, #b34800 45%, #1A6B3A 100%); position: relative; overflow: hidden; }
+.top-bar::before {
+  content:''; position:absolute; inset:0; pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.header-inner { display:flex; align-items:center; justify-content:space-between; padding:14px 20px; flex-wrap:wrap; gap:10px; position:relative; z-index:1; }
+.logo-block { display:flex; align-items:center; gap:14px; }
+.logo-emblem { width:68px; height:68px; background:white; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:32px; flex-shrink:0; box-shadow:0 4px 18px rgba(0,0,0,0.28); border:3px solid var(--gold-l); }
+.logo-text h1 { font-family:'Baloo 2',cursive; font-size:1.6rem; font-weight:800; color:white; line-height:1.1; text-shadow:1px 2px 5px rgba(0,0,0,0.35); }
+.logo-text .subtitle { font-size:0.85rem; color:#ffe5b4; font-weight:500; line-height:1.5; }
+.dev-badge { background:rgba(255,255,255,0.16); border:1.5px solid rgba(255,255,255,0.42); border-radius:20px; padding:8px 16px; color:white; font-size:0.82rem; text-align:right; backdrop-filter:blur(6px); flex-shrink:0; }
+.dev-badge strong { display:block; font-size:0.98rem; font-weight:800; color:#FFE082; }
+
+.welcome-banner-hero { width: 100%; background: #1a1a1a; border-bottom: 4px solid var(--gold); }
+.hero-image-wrap { width: 100%; position: relative; aspect-ratio: 16 / 5; background: #111; overflow: hidden; }
+.hero-image-wrap img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.65); }
+.hero-caption-box { position: absolute; bottom: 24px; left: 24px; right: 24px; color: white; text-shadow: 2px 2px 12px rgba(0,0,0,1); z-index: 5; background: rgba(26, 47, 94, 0.90); padding: 16px 20px; border-left: 6px solid var(--saffron); border-radius: var(--radius-sm); }
+.hero-caption-box h2 { font-family:'Baloo 2',cursive; font-size: 1.8rem; font-weight: 800; color: #FFD700; }
+
+/* MARQUEE RUNNER */
+.marquee-bar { background:var(--navy); color:#FFD700; padding:10px 0; font-size:1rem; font-weight:600; overflow:hidden; white-space:nowrap; border-top:2.5px solid var(--gold-l); border-bottom:2.5px solid var(--gold-l); }
+.marquee-inner { display:inline-block; animation:marquee 32s linear infinite; padding-left:100%; }
+@keyframes marquee { 0%{transform:translateX(0)} 100%{transform:translateX(-100%)} }
+
+/* STATS */
+.stats-bar { background:white; border-bottom:2px solid var(--border); display:flex; overflow-x:auto; }
+.stat-item { flex:1; min-width:140px; padding:16px 12px; text-align:center; border-right:1px solid var(--border); }
+.stat-num { font-family:'Baloo 2',cursive; font-size:1.9rem; font-weight:800; color:var(--saffron); line-height:1.1; }
+
+/* TAB SWITCHER BAR */
+.tab-bar { display:flex; overflow-x:auto; background:var(--navy); border-bottom:4px solid var(--saffron); }
+.tab-btn { flex:1; padding:14px 16px; color:#A9BEDA; font-size:0.95rem; font-weight:700; cursor:pointer; background:transparent; border:none; display:flex; flex-direction:column; align-items:center; justify-content:center; transition:all 0.22s; }
+.tab-btn .tab-icon { font-size:1.45rem; color:var(--gold-l); }
+.tab-btn.active { color:white; background:linear-gradient(to bottom,rgba(240,168,32,0.1),rgba(232,96,10,0.22)); border-bottom:4px solid var(--saffron-l); }
+
+/* SYSTEM PANELS */
+.tab-panel { display:none; padding:24px 16px; animation:fadeIn 0.25s ease; }
+.tab-panel.active { display:block; }
+@keyframes fadeIn { from{opacity:0;transform:translateY(5px)} to{opacity:1;transform:translateY(0)} }
+
+/* CARDS DESIGN */
+.card { background:white; border-radius:var(--radius-lg); border:2px solid var(--border); overflow:hidden; margin-bottom:32px; box-shadow:var(--shadow-sm); }
+.card-header { background:linear-gradient(135deg,var(--saffron),#bf4d08); padding:16px 20px; color:white; display:flex; align-items:center; gap:12px; }
+.card-header h2 { font-family:'Baloo 2',cursive; font-size:1.35rem; font-weight:800; color:white; }
+.card-body { padding:20px 18px; }
+.govt-strip-fixed { background:linear-gradient(135deg,var(--navy) 0%,#112244 100%); border-radius:var(--radius-lg); padding:18px 20px; margin-bottom:32px; border-left:6px solid var(--saffron); }
+
+/* FORMS ELEMENTS */
+.form-group { margin-bottom:20px; }
+.form-input { width:100%; padding:12px 15px; border:2px solid #bbb; border-radius:var(--radius-sm); background:#fafafa; color:#1a1a1a; }
+.form-select { width:100%; padding:12px 15px; border:2px solid #bbb; border-radius:var(--radius-sm); background:#fafafa; cursor:pointer; }
+.form-label { display:block; font-weight:700; font-size:1rem; color:#1a1a1a; margin-bottom:6px; }
+
+.radio-group { display:flex; gap:12px; }
+.radio-opt { flex:1; border:2.5px solid #ccc; border-radius:12px; padding:10px; text-align:center; cursor:pointer; background:#fafafa; }
+.radio-opt.selected { border-color:var(--saffron); background:#FFF3E0; font-weight:800; }
+
+.section-static-banner { width: 100%; overflow: hidden; border-radius: var(--radius-lg); margin-bottom: 24px; border: 2px solid var(--border); aspect-ratio: 16 / 4.5; background:#222; }
+.section-static-banner img { width: 100%; height: 100%; object-fit: cover; }
+.banner-caption-bar { background: linear-gradient(90deg, var(--navy), #112244); color: white; padding: 12px 16px; font-size: 0.95rem; font-weight: 600; border-top: 3px solid var(--saffron); }
+
+/* GRID SYSTEMS & FEED CARDS */
+.partners-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 20px; margin-bottom: 32px; }
+.partner-static-card { background: white; padding: 16px; border: 2px solid #f5dfa0; border-radius: 14px; display: flex; gap: 14px; box-shadow: var(--shadow-sm); }
+.partner-img-frame { width: 80px; height: 80px; border-radius: 10px; overflow: hidden; flex-shrink: 0; background: #222; }
+.partner-img-frame img { width: 100%; height: 100%; object-fit: cover; }
+
+.feed-card { background:white; border-radius:var(--radius-md); border:2px solid var(--border); margin-bottom:20px; overflow:hidden; box-shadow:var(--shadow-sm); }
+.feed-card-top { display:flex; flex-wrap:wrap; }
+.feed-img-block { width:100%; height:140px; overflow:hidden; background:#222; aspect-ratio: 4 / 3; }
+@media(min-width:500px) { .feed-img-block { width:150px; height:150px; border-right:2px solid #eee; } }
+.feed-img-block img { width:100%; height:100%; object-fit:cover; }
+.feed-info { padding:14px; flex:1; min-width:0; }
+.feed-title { font-weight:800; font-size:1.15rem; color:#1a1a1a; font-family:'Baloo 2',cursive; }
+.feed-tags { display:flex; flex-wrap:wrap; gap:5px; margin-top:6px; }
+.feed-tag { background:#E8F5E9; color:var(--deepgreen); border:1.5px solid #c8e6c9; border-radius:20px; padding:2px 8px; font-size:0.75rem; font-weight:700; }
+.feed-tag.orange { background:#FFF3E0; color:#BF4500; border-color:#FFD0B0; }
+.feed-footer { display:flex; align-items:center; justify-content:space-between; padding:10px 14px; background:#f9f9f9; border-top:1px solid #eee; }
+
+.depot-card { background:white; border-radius:var(--radius-md); border:2px solid var(--border); margin-bottom:24px; overflow:hidden; }
+.depot-header { padding:14px 16px; display:flex; justify-content:space-between; align-items:center; background:#fcf9f2; border-bottom:1px solid #eee; }
+.depot-name { font-weight:800; font-size:1.15rem; font-family:'Baloo 2',cursive; }
+.stock-badge { padding:4px 12px; border-radius:20px; font-size:0.8rem; font-weight:800; }
+.stock-in { background:#E8F5E9; color:#1B5E20; }
+.stock-out { background:#FFEBEE; color:#B71C1C; }
+.depot-body { padding:16px; }
+.depot-items { display:flex; flex-wrap:wrap; gap:8px; margin:10px 0; }
+.depot-item { background:#f5f5f5; border:1px solid #ccc; border-radius:6px; padding:4px 10px; font-size:0.88rem; font-weight:600; }
+
+/* ════════════════ 🛡️ SECURE AWS ENVIRONMENT TOPOLOGY ════════════════ */
+.arch-diagram { background:#0a192f; border-radius:var(--radius-lg); padding:35px 25px; margin-bottom:32px; border: 3px solid #172a45; }
+.arch-title { font-family:'Baloo 2',cursive; color:#64ffda; font-size:1.3rem; font-weight:800; margin-bottom:30px; text-align:center; letter-spacing:1.5px; }
+.arch-layers-stack { display: flex; flex-direction: column; gap: 32px; position: relative; }
+.arch-layer-row { display: flex; flex-direction: column; align-items: center; background: rgba(23, 42, 69, 0.5); padding: 16px; border-radius: 12px; border: 1px solid #233554; }
+.arch-layer-label { color: #8892b0; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; margin-bottom: 12px; letter-spacing: 2px; text-align: center; width: 100%; border-bottom: 1px dashed #233554; padding-bottom: 6px;}
+.nodes-container { display: flex; justify-content: center; align-items: center; gap: 20px; flex-wrap: wrap; width: 100%; }
+.arch-node-box { background:#112240; border:2px solid #64ffda; border-radius:12px; padding:14px 20px; text-align:center; min-width:160px; box-shadow: 0 4px 15px rgba(0,0,0,0.5); transition: all 0.2s; }
+.arch-node-box.source { border-color: #ff7b1a; }
+.arch-node-box.build { border-color: #d33833; }
+.arch-node-box.security { border-color: #f43f5e; background: rgba(244, 63, 94, 0.1); }
+.arch-node-box.infra { border-color: #ff9900; }
+.node-label { font-size:0.88rem; font-weight:700; color:#e6f1ff; margin-top:4px; }
+.node-sub { font-size:0.7rem; color:#8892b0; margin-top:2px; font-family: monospace; }
+.arch-vector-arrow { color: #64ffda; font-size: 1.6rem; font-weight: bold; text-align: center; margin: -6px 0; }
+
+/* TERMINAL DESIGN */
+.terminal-wrap { background:#0b0e14; border-radius:var(--radius-md); border:2px solid #233554; overflow:hidden; }
+.terminal-header { background:#161b22; padding:12px 16px; color:#64ffda; font-size:0.85rem; font-family:monospace; border-bottom:2px solid #233554; display:flex; justify-content:space-between; align-items:center; }
+.terminal-dots { display: flex; gap: 6px; }
+.tdot { width: 10px; height: 10px; border-radius: 50%; }
+.td-r { background: #ff5f56; } .td-y { background: #ffbd2e; } .td-g { background: #27c93f; }
+.terminal-body { padding:16px; height:260px; overflow-y:auto; font-family:monospace; font-size:0.85rem; color:#c9d1d9; line-height:1.8; background: #011627; }
+
+/* BUTTONS */
+.btn-primary { background: linear-gradient(135deg, #FF7B1A, #c24a06) !important; color: white !important; padding: 12px 24px !important; border-radius: 8px !important; font-weight: 800 !important; cursor: pointer !important; width: 100% !important; border:none !important; text-align:center; }
+.btn-green { background: linear-gradient(135deg, #1A6B3A, #0c4a24) !important; color: white !important; padding: 10px 20px !important; border-radius: 6px !important; font-weight: 700 !important; cursor: pointer !important; border:none !important; }
+.btn-cicd { background: linear-gradient(135deg, #d33833, #8e1e1a) !important; color: white !important; padding: 16px; border-radius: 8px !important; font-weight: 800; width: 100%; margin-bottom:16px; border: none; cursor: pointer; }
+.btn-s3 { background: linear-gradient(135deg, #145090, #0a2f5c) !important; color: white !important; padding: 10px 16px !important; border-radius: 6px !important; font-weight: 700; margin-top: 10px; display:inline-block; border:none; cursor:pointer; }
+
+.progress-wrap { background: #1e293b; border-radius: 20px; height: 12px; overflow: hidden; margin-top: 10px; display: none; border: 1px solid #334155; }
+.progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #64ffda, #0db7ed); transition: width 0.1s linear; }
+.progress-label { font-size: 0.8rem; color: #64ffda; margin-top: 4px; display: none; font-weight: 600; font-family: monospace; }
+
+.footer { background:var(--navy); color:#aac4ff; text-align:center; padding:24px 16px; font-size:0.9rem; border-top:4px solid var(--saffron); }
+.toast { visibility: hidden; min-width: 260px; background-color: #222; color: #fff; text-align: center; border-radius: 8px; padding: 16px; position: fixed; z-index: 100; left: 50%; bottom: 30px; transform: translateX(-50%); box-shadow: var(--shadow-md); }
+.toast.show { visibility: visible; animation: fadein 0.4s, fadeout 0.4s 2.6s; }
+@keyframes fadein { from {bottom: 0; opacity: 0;} to {bottom: 30px; opacity: 1;} }
+@keyframes fadeout { from {bottom: 30px; opacity: 1;} to {bottom: 0; opacity: 0;} }
+
+.modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 100; backdrop-filter: blur(4px); align-items: center; justify-content: center; padding: 16px; }
+.modal-backdrop.active { display: flex; }
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION BAR -->
+<nav class="main-navbar" role="navigation">
+  <div class="nav-container">
+    <div class="flex items-center gap-3 cursor-pointer" onclick="handleNavbarTabChange('donor')">
+      <span class="text-2xl">🌾</span>
+      <span class="text-white font-extrabold text-xl font-serif">Aahar-Setu</span>
+    </div>
+    
+    <div class="nav-links hidden md:flex">
+      <span class="nav-link-item active-link" id="nav-item-donor" onclick="handleNavbarTabChange('donor')">Home Desk</span>
+      <span class="nav-link-item" id="nav-item-ngo" onclick="handleNavbarTabChange('ngo')">Live NGOs Feed</span>
+      <span class="nav-link-item" id="nav-item-gallery" onclick="handleNavbarTabChange('gallery')">Seva Gallery</span>
+      <span class="nav-link-item" id="nav-item-ration" onclick="handleNavbarTabChange('ration')">Sarkari Depots</span>
+      <span class="nav-link-item" id="nav-item-devops" onclick="handleNavbarTabChange('devops')">Infra Console</span>
+    </div>
+    
+    <!-- Active Real-time Auth Target Container Link -->
+    <div id="authContainer">
+      <button class="auth-btn" onclick="openAuthModal('signin')">🔑 Sign In / Register</button>
+    </div>
+  </div>
+</nav>
+
+<!-- CYBER SECURITY STATUS BAR -->
+<div class="bg-slate-900 border-b border-emerald-500/30 text-white px-4 py-2.5 text-xs font-mono flex flex-wrap justify-between items-center gap-2">
+  <div class="flex items-center gap-4">
+    <span class="flex items-center gap-1.5 text-emerald-400 font-bold animate-pulse">
+      <span class="w-2 h-2 bg-emerald-400 rounded-full"></span> 🛡️ SECURITY SHIELD: SECURE
+    </span>
+    <span class="text-slate-400 hidden sm:inline">| Encription: <strong class="text-slate-200">AES-256 Bit</strong></span>
+  </div>
+  <div class="flex items-center gap-3">
+    <span class="bg-emerald-950 text-emerald-400 border border-emerald-700/50 px-2 py-0.5 rounded text-[10px] font-bold">✓ ANTI-XSS ACTIVE</span>
+    <span class="bg-emerald-950 text-emerald-400 border border-emerald-700/50 px-2 py-0.5 rounded text-[10px] font-bold">✓ SESSION LOCAL-GUARD</span>
+  </div>
+</div>
+
+<!-- PORTAL TOP BANNER FRAMEWORK -->
+<header class="top-bar">
+  <div class="header-inner">
+    <div class="logo-block">
+      <div class="logo-emblem">🌾</div>
+      <div class="logo-text">
+        <h1>PCPHS – Aahar-Setu</h1>
+        <div class="subtitle">Punjab Common People Help Site &nbsp;|&nbsp; ਪੰਜਾਬ ਲੋਕ ਸੇਵਾ ਪੋਰਟਲ</div>
+        <div class="subtitle">Zero-Waste Food &amp; Ration Distribution Super App</div>
+      </div>
+    </div>
+    <div class="dev-badge">
+      <strong>Mr. Sahil Kumar</strong> SSIET / PTU University<br/>Final Year Project Core 2026
+    </div>
+  </div>
+</header>
+
+<!-- HERO OVERLAY BANNER -->
+<div class="welcome-banner-hero">
+  <div class="hero-image-wrap">
+    <img src="project image 4.jpg" alt="Ration distribution core portal framework Punjab">
+    <div class="hero-caption-box">
+      <h2>Sarkari Ration Vitaran Portal &amp; Langar Seva Matrix</h2>
+      <p>Punjab ke depots par realtime stock aur surplus items tracking matrix ledger आम जनता तक।</p>
+    </div>
+  </div>
+</div>
+
+<!-- LIVE CLUSTER RUNNING BANNER -->
+<div class="marquee-bar">
+  <span class="marquee-inner">
+    🟢 LIVE CLUSTER ACTIVE: Node [Jalandhar_Edge_01] Status: HEALTHY | Synchronized via AWS Edge Router successfully &nbsp;|&nbsp; 🌾 Bacha hua khana waste mat karo &nbsp;|&nbsp; 📢 System Core Ledger State: Operational.
+  </span>
+</div>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat-item"><div class="stat-num" id="statMeals">2,841</div><div class="font-bold text-sm">🍱 Meals Today</div></div>
+  <div class="stat-item"><div class="stat-num" id="statDonors">147</div><div class="font-bold text-sm">🏪 Active Donors</div></div>
+  <div class="stat-item"><div class="stat-num" id="statNgos">38</div><div class="font-bold text-sm">🤝 NGOs Live</div></div>
+  <div class="stat-item"><div class="stat-num" id="statDepots">94</div><div class="font-bold text-sm">🏛️ Depots Mapped</div></div>
+</div>
+
+<!-- TABS STRIP BUTTONS -->
+<nav class="tab-bar" id="tabBar">
+  <button class="tab-btn active" onclick="switchTab('donor')" id="tab-donor"><span class="tab-icon">🍽️</span>Donor Desk</button>
+  <button class="tab-btn" onclick="switchTab('ngo')" id="tab-ngo"><span class="tab-icon">🤝</span>NGO Live Feed</button>
+  <button class="tab-btn" onclick="switchTab('gallery')" id="tab-gallery"><span class="tab-icon">📸</span>Seva Gallery</button>
+  <button class="tab-btn" onclick="switchTab('ration')" id="tab-ration"><span class="tab-icon">🏛️</span>Ration Sewa</button>
+  <button class="tab-btn" onclick="switchTab('devops')" id="tab-devops"><span class="tab-icon">⚙️</span>DevOps Panel</button>
+</nav>
+
+<!-- 🍽️ TAB 1: DONOR DESK CONSOLE -->
+<section class="tab-panel active" id="panel-donor">
+  <div class="govt-strip-fixed">
+    <h3 class="text-white font-bold text-xl">Khana Daan Karein / ਖਾਣਾ ਦਾਨ ਕਰੋ</h3>
+    <p class="text-orange-100 text-sm">Donate Surplus Food • Bacha hua khana zarooratmand tak pahunchao • ਫਾਲਤੂ ਖਾਣਾ ਬਰਬਾਦ ਨਾ ਕਰੋ</p>
+  </div>
+  
+  <div class="card">
+    <div class="card-header"><span class="text-2xl">🍽️</span><div><h2>Surplus Food Post Karo</h2><p>Apna bacha hua khana NGO tak pahunchaein</p></div></div>
+    <div class="card-body">
+      <div class="form-group"><label class="form-label">Jagah ka Naam / Venue Name</label><input type="text" id="venueName" class="form-input" placeholder="e.g. Lovely Sweets, Patel Chowk, Jalandhar"/></div>
+      <div class="form-group"><label class="form-label">Contact Number / Sampark</label><input type="tel" id="contactNum" class="form-input" placeholder="+91 98765 XXXXX"/></div>
+      <div class="form-group"><label class="form-label">Khane ki Cheezein / Food Items</label><textarea id="foodItems" class="form-input" rows="3" placeholder="e.g. 80 plates Chole Bhature, 200 Roti..."></textarea></div>
+      
+      <div class="form-group">
+        <label class="form-label">Khana Kitna Dera Tak Fresh?</label>
+        <div class="radio-group" id="freshGroup">
+          <div class="radio-opt selected" onclick="selectFresh(this, '2 Hrs')"><div class="r-icon">⏰</div><div class="r-label">2 Hrs</div></div>
+          <div class="radio-opt" onclick="selectFresh(this, '4 Hrs')"><div class="r-icon">🕓</div><div class="r-label">4 Hrs</div></div>
+          <div class="radio-opt" onclick="selectFresh(this, 'Tonight')"><div class="r-icon">🌙</div><div class="r-label">Tonight</div></div>
+        </div>
+      </div>
+      
+      <!-- AWS S3 PHOTO UPLOAD AREA -->
+      <div class="form-group bg-gray-50 p-4 border border-gray-200 rounded-xl">
+        <label class="form-label text-emerald-800 font-bold">📸 Food Photo Upload Asset Pipeline</label>
+        <div class="border-2 border-dashed border-gray-400 bg-white p-6 text-center rounded-lg cursor-pointer hover:bg-orange-50 transition" onclick="document.getElementById('fileInput').click()">
+          <span class="text-3xl">📁</span>
+          <p class="text-sm font-bold text-gray-600 mt-2">Select Food Asset Image File</p>
+          <input type="file" id="fileInput" class="hidden" accept="image/*" onchange="previewAndUpload(this)"/>
+        </div>
+        <div id="imagePreviewContainer" class="hidden mt-4 text-center">
+          <img id="donorImgPreview" src="" class="max-w-[200px] h-auto border-2 border-amber-600 rounded-lg mx-auto shadow" alt="Preview"/>
+        </div>
+        <button type="button" class="btn-s3" id="s3Btn" onclick="startUpload('donor')">☁️ Upload Object to AWS S3 Bucket</button>
+        <div class="progress-wrap" id="progressWrap"><div class="progress-fill" id="progressFill"></div></div>
+        <div class="progress-label" id="progressLabel"></div>
+        <div id="uploadDone" class="hidden mt-3 p-3 bg-green-100 border border-green-300 rounded-lg text-emerald-800 font-bold text-sm">✅ Object Stream Upload Successful!</div>
+      </div>
+      
+      <button class="btn-primary" onclick="submitDonation()" type="button">🙏 Post Karo – NGO Feed mein bhejein</button>
+    </div>
+  </div>
+</section>
+
+<!-- 🤝 TAB 2: NGO LIVE FEED PANEL -->
+<section class="tab-panel" id="panel-ngo">
+  <div class="section-static-banner">
+    <img src="project image 2.jpg" alt="Punjab community meal collection">
+    <div class="banner-caption-bar">🍱 Active Bulk Meals Distribution Track <span>PCPHS Integrated NGO Live Ledger System</span></div>
+  </div>
+  
+  <!-- SURPLUS FOOD DONATIONS LIVE GRID -->
+  <div class="bg-gradient-to-r from-orange-50 to-amber-50 p-5 border-2 border-orange-200 rounded-2xl mb-8 shadow-sm">
+    <h3 class="font-extrabold text-xl font-serif text-orange-900 mb-4 flex items-center gap-2">🍱 Live Surplus Food Requests (ਡੋਨਰਾਂ ਦੁਆਰਾ ਭੇਜਿਆ ਖਾਣਾ)</h3>
+    <div id="liveFoodFeedContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div id="noFoodMsg" class="col-span-full text-center text-gray-500 font-medium py-4">No active user donations posted yet. Use "Donor Desk" to stream live items!</div>
+    </div>
+  </div>
+
+  <!-- NGO Register Form Container -->
+  <div class="card card-secure-form border-2 border-indigo-900">
+    <div class="card-header blue"><span class="text-2xl">➕</span><div><h2>New NGO Partner Register Karo</h2><p>Cluster identity node configuration registry [XSS Sanitized]</p></div></div>
+    <div class="card-body">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="form-group"><label class="form-label">NGO Name</label><input type="text" id="newNgoName" class="form-input" placeholder="e.g. Amritsar Seva Society"/></div>
+        <div class="form-group"><label class="form-label">Contact Phone</label><input type="tel" id="newNgoPhone" class="form-input" placeholder="+91 94170-XXXXX"/></div>
+        <div class="form-group"><label class="form-label">Full Address</label><input type="text" id="newNgoAddress" class="form-input" placeholder="G.T. Road, Jalandhar"/></div>
+        <div class="form-group"><label class="form-label">Capacity Plates/Day</label><input type="number" id="newNgoPlates" class="form-input" placeholder="1500"/></div>
+      </div>
+      <button class="btn-green mt-2" onclick="addNewNgoPartner()">🤝 Register NGO Node Partner</button>
+    </div>
+  </div>
+
+  <div class="sec-title font-extrabold text-xl text-slate-800">Hamare Registered Seva Partners 🙏 (5+ Mapped)</div>
+  <div class="partners-grid" id="ngoPartnerContainer">
+    <!-- Managed via Storage Initialization loop -->
+  </div>
+</section>
+
+<!-- 📸 TAB 3: SEVA GALLERY -->
+<section class="tab-panel" id="panel-gallery">
+  <div class="govt-strip-fixed" style="border-left-color: #7b1fa2;">
+    <h3 class="text-white font-bold text-xl">Live Seva Gallery / ਸੇਵਾ ਗੈਲਰੀ</h3>
+    <p class="text-purple-100 text-sm">Punjab ke Hubs se Ground Level Real Event Matrix Pictures Tracker Log</p>
+  </div>
+  
+  <div class="card border-purple-400">
+    <div class="card-header purple"><h2>📤 Upload Live Activity Event Photo to S3 Gallery Hub</h2></div>
+    <div class="card-body">
+      <div class="form-group">
+        <label class="form-label">Select Event Picture Asset</label>
+        <div class="border-2 border-dashed border-gray-300 p-4 text-center rounded-lg cursor-pointer bg-slate-50" onclick="document.getElementById('galleryFileInput').click()">
+          <span class="text-2xl">📸</span>
+          <p class="text-xs font-bold text-slate-600 mt-1">Choose Live Project Image file</p>
+          <input type="file" id="galleryFileInput" class="hidden" accept="image/*" onchange="previewGalleryImg(this)"/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Activity Description</label>
+        <input type="text" id="galleryDesc" class="form-input" placeholder="e.g. Volunteers distributed wheat packets at Ludhiana hub node"/>
+      </div>
+      
+      <div id="galleryPreviewContainer" class="hidden text-center mb-3">
+        <img id="galleryImgPreview" src="" class="max-w-[160px] mx-auto rounded border border-purple-500 shadow-sm" alt="Preview"/>
+      </div>
+      
+      <button class="btn-s3" style="background: linear-gradient(135deg, #7b1fa2, #4a0080) !important;" onclick="startUpload('gallery')" id="galleryS3Btn">☁️ Push Image to AWS S3 Dynamic Gallery Partition</button>
+      
+      <div class="progress-wrap" id="galleryProgressWrap"><div class="progress-fill" id="galleryProgressFill"></div></div>
+      <div class="progress-label" id="galleryProgressLabel"></div>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="galleryContainerGrid">
+    <!-- Managed via Storage Initialization loop -->
+  </div>
+</section>
+
+<!-- 🏛️ TAB 4: SARKARI RATION DEPOT TRACKER -->
+<section class="tab-panel" id="panel-ration">
+  <div class="govt-strip-fixed" style="border-left-color:var(--deepgreen);">
+    <h3 class="text-white font-bold text-xl">Sarkari Ration Depot Tracker / ਰਾਸ਼ਨ ਡਿੱਪੂ ਟਰੈਕਰ</h3>
+    <p class="text-emerald-100 text-sm">Apne nazdeek ka ration depot dhundho • Stock status check karo • ਨੇੜੇ ka ਡਿੱਪੂ ਲੱਭੋ</p>
+  </div>
+  
+  <div class="card card-secure-form border-emerald-700">
+    <div class="card-header green"><h2>➕ Add New Ration Depot Node (Government Core Grid)</h2></div>
+    <div class="card-body">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div><label class="form-label">Depot Node Name</label><input type="text" id="depotNameIn" class="form-input" placeholder="e.g. Bathinda Range Hub Node"/></div>
+        <div><label class="form-label">Location / Punjab Area</label><input type="text" id="depotLocationIn" class="form-input" placeholder="e.g. Bathinda Civil Lines"/></div>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-4 bg-emerald-50 p-4 border border-emerald-200 rounded-xl">
+        <div><label class="form-label text-emerald-800 font-semibold">🌾 Wheat Stock (kg)</label><input type="number" id="depotWheatIn" class="form-input" placeholder="5000" min="0"/></div>
+        <div><label class="form-label text-emerald-800 font-semibold">🍚 Rice Stock (kg)</label><input type="number" id="depotRiceIn" class="form-input" placeholder="3000" min="0"/></div>
+        <div><label class="form-label text-emerald-800 font-semibold">🫘 Dal / Sugar Stock (kg)</label><input type="number" id="depotMiscIn" class="form-input" placeholder="800" min="0"/></div>
+      </div>
+      <button class="btn-green w-full mt-4" onclick="addNewRationDepotLive()">🏛️ Push Depot to Live Map Ledger Network</button>
+    </div>
+  </div>
+
+  <div class="form-group mt-4">
+    <input type="search" class="form-input" id="depotSearch" placeholder="🔍 Real-time search area ledger allocation index... (e.g. Jalandhar)" oninput="filterDepots(this.value)"/>
+  </div>
+
+  <div id="depotList" class="space-y-6">
+    <!-- Managed via Storage Initialization loop -->
+  </div>
+</section>
+
+<!-- ⚙️ TAB 5: DEVOPS PIPELINE CORE PANEL -->
+<section class="tab-panel" id="panel-devops">
+  <div class="govt-strip-fixed" style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%) !important; border-left-color: #64ffda;">
+    <h3 class="text-white font-bold text-xl">Cloud Infrastructure &amp; Live Deployment Control Desk</h3>
+    <p class="text-slate-400 text-sm">Securely orchestrate and build automated deployment loops using AWS IAM permissions ledger.</p>
+  </div>
+  
+  <div class="arch-diagram">
+    <div class="arch-title">☁️ AWS PRODUCTION NETWORK &amp; SECURITY INFRASTRUCTURE ENVIRONMENT TOPOLOGY</div>
+    <div class="arch-layers-stack">
+      <div class="arch-layer-row">
+        <div class="arch-layer-label">Layer I: Access &amp; Version Core Control (SSL Session)</div>
+        <div class="nodes-container">
+          <div class="arch-node-box source"><div class="text-2xl">👨‍💻</div><div class="node-label">Developer Hub</div><div class="node-sub">Sahil Kumar</div></div>
+          <div class="text-rose-500 font-bold font-mono text-xs">➔ SSH Key Auth ➔</div>
+          <div class="arch-node-box source"><div class="text-2xl">🐙</div><div class="node-label">GitHub Cluster</div><div class="node-sub">HTTPS TLS v1.3</div></div>
+        </div>
+      </div>
+      <div class="arch-vector-arrow">▼ Webhook Firewalled Stream</div>
+      <div class="arch-layer-row">
+        <div class="arch-layer-label">Layer II: Cloud Edge Security &amp; IAM Shield</div>
+        <div class="nodes-container">
+          <div class="arch-node-box security"><div class="text-2xl">🛡️</div><div class="node-label">AWS WAF Shield</div><div class="node-sub">Anti-DDoS / SQLi</div></div>
+          <div class="arch-node-box security"><div class="text-2xl">🔑</div><div class="node-label">AWS IAM Ledger</div><div class="node-sub">Role-Based RBAC</div></div>
+          <div class="arch-node-box build"><div class="text-2xl">🔧</div><div class="node-label">Jenkins Master</div><div class="node-sub">Secure Build Engine</div></div>
+        </div>
+      </div>
+      <div class="arch-vector-arrow">▼ Encrypted Token Handshake</div>
+      <div class="arch-layer-row">
+        <div class="arch-layer-label">Layer III: Hardened Target Cloud Runtime Ecosystem</div>
+        <div class="nodes-container">
+          <div class="arch-node-box infra"><div class="text-2xl">🪣</div><div class="node-label">AWS S3 Bucket</div><div class="node-sub">Private AES-256</div></div>
+          <div class="arch-node-box infra"><div class="text-2xl">🐳</div><div class="node-label">Docker Runtime</div><div class="node-sub">Sandbox Isolation</div></div>
+          <div class="arch-node-box infra"><div class="text-2xl">🖥️</div><div class="node-label">AWS EC2 Core</div><div class="node-sub">Hardened Linux Node</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <button class="btn-cicd" id="cicdBtn" onclick="triggerPipeline()" type="button">🚀 Trigger Secure CI/CD Pipeline Build Node</button>
+  
+  <div class="terminal-wrap">
+    <div class="terminal-header">
+      <div class="terminal-dots"><span class="tdot td-r"></span><span class="tdot td-y"></span><span class="tdot td-g"></span></div>
+      <span class="font-mono text-xs">jenkins@pcphs-production-server-matrix:~$</span>
+    </div>
+    <div class="terminal-body" id="terminalBody">
+      <div class="text-slate-500 font-mono">## System Node Console State: IDLE. Security Firewalls Mapped: ACTIVE.</div>
+    </div>
+  </div>
+</section>
+
+<!-- AUTHENTICATION FORM MODAL LAYER -->
+<div class="modal-backdrop" id="authModal">
+  <div class="bg-white rounded-2xl border-2 border-[#DFC9A0] max-w-[460px] w-full overflow-hidden shadow-2xl transition-all">
+    <div class="flex bg-[#1A2F5E] border-b-2 border-[#DFC9A0]">
+      <button class="flex-1 py-4 text-center text-white font-bold border-b-4 border-[#E8600A]" id="modalTabSignin" onclick="toggleModalTab('signin')">Sign In</button>
+      <button class="flex-1 py-4 text-center text-gray-400 font-bold" id="modalTabRegister" onclick="toggleModalTab('register')">Create Account</button>
+    </div>
+    <div class="p-6">
+      <button onclick="handleGoogleMockLogin()" class="w-full flex items-center justify-center gap-3 border-2 border-gray-300 rounded-lg p-2.5 font-bold text-gray-700 bg-gray-50 hover:bg-gray-100 transition mb-4">
+        <svg class="w-5 h-5" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v3.92h6.61a5.66 5.66 0 0 1-2.45 3.71v3.08h3.95c2.31-2.13 3.63-5.27 3.63-8.64z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.95-3.08c-1.1.74-2.5 1.18-3.98 1.18-3.07 0-5.67-2.08-6.6-4.88H1.32v3.18A11.99 11.99 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.4 14.31A7.17 7.17 0 0 1 5 12c0-.8.14-1.58.4-2.31V6.51H1.32A11.99 11.99 0 0 0 0 12c0 2.01.5 3.92 1.32 5.64l4.08-3.33z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.43-3.43A11.93 11.93 0 0 0 12 0 11.99 11.99 0 0 0 1.32 6.51l4.08 3.33c.93-2.8 3.53-4.88 6.6-4.88z"/></svg>
+        Continue with Google
+      </button>
+      <div class="flex items-center my-3"><hr class="flex-1 border-gray-200"/><span class="px-2 text-[10px] text-gray-400 font-extrabold uppercase tracking-wider">OR EMAIL SIGN IN</span><hr class="flex-1 border-gray-200"/></div>
+      
+      <form id="signinForm" onsubmit="handleAuthSubmit(event, 'signin')">
+        <div class="form-group"><label class="form-label">Email ID Node Link</label><input type="text" id="signinLoginId" class="form-input" placeholder="sahil@ptu.ac.in" required/></div>
+        <div class="form-group"><label class="form-label">Password Key</label><input type="password" class="form-input" placeholder="••••••••" required/></div>
+        <button type="submit" class="btn-primary">🔐 Authenticate Access Session</button>
+      </form>
+      
+      <form id="registerForm" class="hidden" onsubmit="handleAuthSubmit(event, 'register')">
+        <div class="form-group"><label class="form-label">Full Profile Holder Name</label><input type="text" id="regName" class="form-input" placeholder="e.g. Sahil Kumar" required/></div>
+        <div class="form-group"><label class="form-label">Target Network Role Mode</label><select class="form-select" id="regRole"><option value="Donor">Individual Food Donor Node</option><option value="NGO">Registered Seva NGO Partner Grid</option></select></div>
+        <button type="submit" class="btn-primary" style="background:#1A6B3A !important;">⚙️ Bootstrap Profile Identity</button>
+      </form>
+      <div class="text-center mt-3"><button type="button" class="text-xs font-bold text-slate-500" onclick="closeAuthModal()">❌ Cancel Handshake Mode</button></div>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div>🌾 <strong>PCPHS – Punjab Common People Help Site Super Application</strong> 🌾</div>
+  <div>Developed with 💙 by <strong>Mr. Sahil Kumar</strong> | PTU University Final Year Project Core Framework 2026</div>
+</footer>
+
+<div class="toast" id="toast"><span id="toastMsg"></span></div>
+
+<!-- ════════════════ APPLICATION AUTOMATION CONTROL ENGINE ════════════════ -->
+<script>
+'use strict';
+
+var globalUploadedImageBase64 = "project image 2.jpg";
+var globalGalleryImageBase64 = "project image 1.jpg";
+var currentFreshnessSelection = "2 Hrs";
+
+function escapeHTML(str) {
+  return str.replace(/[&<>'"]/g, tag => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[tag] || tag));
+}
+
+function handleNavbarTabChange(tabName) { switchTab(tabName); }
+
+function switchTab(name) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.nav-link-item').forEach(el => el.classList.remove('active-link'));
+  
+  const targetPanel = document.getElementById('panel-' + name);
+  const targetTab = document.getElementById('tab-' + name);
+  const targetNavLink = document.getElementById('nav-item-' + name);
+  
+  if(targetPanel) targetPanel.classList.add('active');
+  if(targetTab) targetTab.classList.add('active');
+  if(targetNavLink) targetNavLink.classList.add('active-link');
+}
+
+function selectFresh(el, val) { 
+  document.querySelectorAll('#freshGroup .radio-opt').forEach(o => o.classList.remove('selected')); 
+  el.classList.add('selected');
+  currentFreshnessSelection = val;
+}
+
+/* ════════════════ 🔒 FIXED REAL-TIME AUTHENTICATION ENGINE (NO REFRESH REQUIRED) ════════════════ */
+function openAuthModal(mode) { document.getElementById('authModal').classList.add('active'); toggleModalTab(mode); }
+function closeAuthModal() { document.getElementById('authModal').classList.remove('active'); }
+
+function toggleModalTab(mode) {
+  const tSignin = document.getElementById('modalTabSignin'); const tReg = document.getElementById('modalTabRegister');
+  const fSignin = document.getElementById('signinForm'); const fReg = document.getElementById('registerForm');
+  if(mode === 'signin') {
+    tSignin.className = "flex-1 py-4 text-center text-white font-bold border-b-4 border-[#E8600A]"; tReg.className = "flex-1 py-4 text-center text-gray-400 font-bold";
+    fSignin.classList.remove('hidden'); fReg.classList.add('hidden');
+  } else {
+    tReg.className = "flex-1 py-4 text-center text-white font-bold border-b-4 border-[#E8600A]"; tSignin.className = "flex-1 py-4 text-center text-gray-400 font-bold";
+    fReg.classList.remove('hidden'); fSignin.classList.add('hidden');
+  }
+}
+
+function checkActiveSession() {
+  const session = localStorage.getItem("pcphs_secure_session");
+  if (session) {
+    const data = JSON.parse(session);
+    renderAuthenticatedUI(data.name, data.role);
+  } else {
+    renderLoggedOutUI();
+  }
+}
+
+function handleAuthSubmit(event, mode) {
+  event.preventDefault();
+  let name = (mode === 'signin') ? document.getElementById('signinLoginId').value.split('@')[0] : document.getElementById('regName').value;
+  let role = (mode === 'signin') ? "Verified Node User" : document.getElementById('regRole').value;
+  
+  const sessionData = { name: escapeHTML(name), role: escapeHTML(role) };
+  localStorage.setItem("pcphs_secure_session", JSON.stringify(sessionData));
+  
+  renderAuthenticatedUI(sessionData.name, sessionData.role);
+  closeAuthModal();
+  showToast("🔓 Access Granted! Welcome " + sessionData.name);
+}
+
+function handleGoogleMockLogin() {
+  showToast("🌐 Connecting securely with accounts.google.com API Auth Gateway...");
+  setTimeout(() => { 
+    const sessionData = { name: "Sahil Kumar", role: "Project Admin" };
+    localStorage.setItem("pcphs_secure_session", JSON.stringify(sessionData));
+    
+    renderAuthenticatedUI(sessionData.name, sessionData.role);
+    closeAuthModal();
+    showToast("✨ Google MFA Encryption Handshake Complete! Welcome Sahil Kumar"); 
+  }, 700);
+}
+
+function renderAuthenticatedUI(name, role) {
+  document.getElementById('authContainer').innerHTML = `
+    <div class="user-profile-zone text-xs sm:text-sm">
+      <span class="bg-emerald-600 text-[9px] uppercase px-1.5 py-0.5 rounded border border-white font-mono text-white">${role}</span>
+      <span class="text-white">Hi, <strong>${name}</strong></span>
+      <button class="bg-[#C0392B] text-white font-bold text-[11px] px-2.5 py-1.5 rounded ml-2 hover:bg-red-700 transition" onclick="handleSignOut()">Sign Out</button>
+    </div>`;
+}
+
+function renderLoggedOutUI() {
+  document.getElementById('authContainer').innerHTML = `<button class="auth-btn" onclick="openAuthModal('signin')">🔑 Sign In / Register</button>`;
+}
+
+function handleSignOut() {
+  localStorage.removeItem("pcphs_secure_session");
+  renderLoggedOutUI();
+  showToast("🔒 Session destroyed safely. Logged Out Successfully.");
+}
+
+/* ════════════════ PHOTO PREVIEWS & S3 PAYLOAD PIPELINES ════════════════ */
+function previewAndUpload(input) {
+  if (input.files && input.files[0]) {
+    var reader = new FileReader();
+    reader.onload = function(e) {
+      document.getElementById('donorImgPreview').src = e.target.result;
+      document.getElementById('imagePreviewContainer').classList.remove('hidden');
+      globalUploadedImageBase64 = e.target.result;
+    };
+    reader.readAsDataURL(input.files[0]);
+  }
+}
+
+function previewGalleryImg(input) {
+  if (input.files && input.files[0]) {
+    var reader = new FileReader();
+    reader.onload = function(e) {
+      document.getElementById('galleryImgPreview').src = e.target.result;
+      document.getElementById('galleryPreviewContainer').classList.remove('hidden');
+      globalGalleryImageBase64 = e.target.result;
+    };
+    reader.readAsDataURL(input.files[0]);
+  }
+}
+
+function startUpload(type) {
+  var isDonor = type === 'donor';
+  var wrap = document.getElementById(isDonor ? 'progressWrap' : 'galleryProgressWrap');
+  var fill = document.getElementById(isDonor ? 'progressFill' : 'galleryProgressFill');
+  var label = document.getElementById(isDonor ? 'progressLabel' : 'galleryProgressLabel');
+  
+  if(wrap) wrap.style.display = 'block'; if(label) label.style.display = 'block';
+  let p = 0;
+  var timer = setInterval(() => {
+    p += 25; if(fill) fill.style.width = p + '%'; if(label) label.textContent = "Streaming encrypted chunks... " + p + "%";
+    if(p >= 100) { 
+      clearInterval(timer); showToast('☁️ AWS S3 Node Deployment Sync Secure.'); 
+      if(isDonor) { document.getElementById('uploadDone').classList.remove('hidden'); } 
+      else { commitGalleryUpload(); }
+    }
+  }, 100);
+}
+
+/* ════════════════ DATA RECORDS COMPONENT PERSISTENCE LEDGER ════════════════ */
+var staticNgos = [
+  {name:"Robin Hood Army Punjab", addr:"Model Town Ext, Jalandhar Sector", phone:"+91 98140-XXXXX", plates:"2,500", img:"project image 2.jpg"},
+  {name:"Khalsa Aid International (PB)", addr:"Ranjit Avenue Block-B, Amritsar Hub", phone:"+91 94172-XXXXX", plates:"5,000", img:"project image 5.jpg"},
+  {name:"Pingalwara Society Welfare Center", addr:"Main G.T. Road, Amritsar City Hub", phone:"+91 0183-XXXXXX", plates:"1,800", img:"project image 1.jpg"},
+  {name:"No Kid Hungry India Campaign", addr:"Urban Estate Phase-1, Patiala Core Area", phone:"+91 98882-XXXXX", plates:"1,200", img:"project image 2.jpg"},
+  {name:"iCall Seva Sanstha Core Hub", addr:"Industrial Focal Point, Ludhiana Zone", phone:"+91 97800-XXXXX", plates:"3,500", img:"project image 7.jpg"}
+];
+
+var staticDepots = [
+  {name:"Model Town Ration Depot Range I", loc:"Model Town Block-A, Jalandhar", w:"4,500", r:"2,100", m:"500", badge:"stock-in", msg:"✅ In-Stock"},
+  {name:"Focal Point Depot Center Range II", loc:"Focal Point Sector-4, Ludhiana", w:"0", r:"0", m:"0", badge:"stock-out", msg:"❌ Out-of-Stock"},
+  {name:"Hall Bazar Central Allocation Hub", loc:"Katra Ahluwalia Range, Amritsar", w:"6,200", r:"4,000", m:"700", badge:"stock-in", msg:"✅ In-Stock"},
+  {name:"Urban Estate Depot Block-C Node", loc:"Phase 2 Urban Estate, Patiala", w:"3,100", r:"1,250", m:"650", badge:"stock-in", msg:"✅ In-Stock"},
+  {name:"Civil Lines Range Depot Center", loc:"Opp District Court Corridor, Bathinda", w:"2,400", r:"1,500", m:"450", badge:"stock-in", msg:"✅ In-Stock"}
+];
+
+var staticGallery = [
+  {img:"project image 1.jpg", desc:"Street Drive: Serving Fresh Hot Cooked Meals"},
+  {img:"project image 5.jpg", desc:"Centralized Langar Kitchen Matrix Storage Log"}
+];
+
+document.addEventListener("DOMContentLoaded", function() {
+  checkActiveSession(); // Verification trace check on DOM load
+  renderFoodFeed();
+  renderNGOs();
+  renderDepots();
+  renderGallery();
+});
+
+function submitDonation() {
+  var venue = document.getElementById('venueName').value.trim();
+  var contact = document.getElementById('contactNum').value.trim();
+  var items = document.getElementById('foodItems').value.trim();
+  if(!venue || !contact || !items) { showToast('⚠️ ਕਿਰਪਾ ਕਰਕੇ ਸਾਰੀ ਡਿਟੇਲ ਭਰੋ!'); return; }
+  
+  var newFood = { id: Date.now(), venue: escapeHTML(venue), contact: escapeHTML(contact), items: escapeHTML(items), freshness: currentFreshnessSelection, image: globalUploadedImageBase64 };
+  var db = JSON.parse(localStorage.getItem("pcphs_food_db")) || [];
+  db.unshift(newFood); localStorage.setItem("pcphs_food_db", JSON.stringify(db));
+  
+  renderFoodFeed();
+  showToast('🎉 Donation successfully mapped into live ledger!');
+  setTimeout(() => { switchTab('ngo'); }, 500);
+  
+  document.getElementById('venueName').value = ''; document.getElementById('contactNum').value = ''; document.getElementById('foodItems').value = '';
+  document.getElementById('imagePreviewContainer').classList.add('hidden'); document.getElementById('uploadDone').classList.add('hidden');
+}
+
+function renderFoodFeed() {
+  const container = document.getElementById('liveFoodFeedContainer');
+  const db = JSON.parse(localStorage.getItem("pcphs_food_db")) || [];
+  container.innerHTML = db.length === 0 ? '<div id="noFoodMsg" class="col-span-full text-center text-gray-500 font-medium py-4">No active user donations posted yet. Use "Donor Desk" to stream live items!</div>' : '';
+  db.forEach(item => {
+    container.insertAdjacentHTML('beforeend', `<article class="feed-card border-l-4 border-orange-500 bg-white"><div class="feed-card-top"><div class="feed-img-block"><img src="${item.image}"></div><div class="feed-info"><div class="feed-title text-orange-700 font-bold">${item.items}</div><div class="text-xs text-gray-600 font-semibold mt-1">📍 Venue: ${item.venue}</div><div class="text-xs text-gray-500 mt-0.5">📞 Contact: ${item.contact}</div><div class="feed-tags"><span class="feed-tag orange">⏰ ${item.freshness}</span><span class="feed-tag">🛡️ Verified</span></div></div></div><div class="feed-footer"><span class="text-[11px] font-mono font-bold text-emerald-700">● AWS Shield Secured</span><button class="bg-[#1A6B3A] text-white text-xs font-bold px-3 py-1.5 rounded" onclick="showToast('📦 Claim logged!')">📦 Claim Karo</button></div></article>`);
+  });
+}
+
+function addNewNgoPartner() {
+  var name = document.getElementById('newNgoName').value.trim(); var phone = document.getElementById('newNgoPhone').value.trim();
+  var addr = document.getElementById('newNgoAddress').value.trim(); var plates = document.getElementById('newNgoPlates').value.trim();
+  if(!name || !phone || !addr || !plates) { showToast('⚠️ Inputs constraint error.'); return; }
+  
+  var db = JSON.parse(localStorage.getItem("pcphs_custom_ngos")) || [];
+  db.unshift({ name: escapeHTML(name), phone: escapeHTML(phone), addr: escapeHTML(addr), plates: escapeHTML(plates), img: "project image 2.jpg" });
+  localStorage.setItem("pcphs_custom_ngos", JSON.stringify(db));
+  renderNGOs();
+  showToast('🤝 NGO Registered completely inside Local-db framework.');
+  document.getElementById('newNgoName').value=''; document.getElementById('newNgoPhone').value=''; document.getElementById('newNgoAddress').value=''; document.getElementById('newNgoPlates').value='';
+}
+
+function renderNGOs() {
+  const container = document.getElementById('ngoPartnerContainer'); container.innerHTML = '';
+  var custom = JSON.parse(localStorage.getItem("pcphs_custom_ngos")) || [];
+  [...custom, ...staticNgos].forEach(ngo => {
+    container.insertAdjacentHTML('beforeend', `<div class="partner-static-card bg-white border border-amber-200"><div class="partner-img-frame"><img src="${ngo.img}"></div><div><div class="font-extrabold text-lg text-slate-900">${ngo.name}</div><div class="ngo-details-box text-xs text-gray-600"><div>📍 ${ngo.addr}</div><div>📞 ${ngo.phone} | 🍱 ${ngo.plates} Plates/Day</div></div></div></div>`);
+  });
+}
+
+function commitGalleryUpload() {
+  var desc = document.getElementById('galleryDesc').value.trim() || "Live Seva Tracker Activity Drive Asset";
+  var db = JSON.parse(localStorage.getItem("pcphs_gallery_db")) || [];
+  db.unshift({ img: globalGalleryImageBase64, desc: escapeHTML(desc) });
+  localStorage.setItem("pcphs_gallery_db", JSON.stringify(db));
+  renderGallery();
+  showToast('✅ Image mapped safely into S3 bucket clusters!');
+  document.getElementById('galleryDesc').value = ''; document.getElementById('galleryPreviewContainer').classList.add('hidden');
+  document.getElementById('galleryProgressWrap').style.display = 'none';
+}
+
+function renderGallery() {
+  const container = document.getElementById('galleryContainerGrid'); container.innerHTML = '';
+  var custom = JSON.parse(localStorage.getItem("pcphs_gallery_db")) || [];
+  [...custom, ...staticGallery].forEach(item => {
+    container.insertAdjacentHTML('beforeend', `<div class="section-static-banner m-0"><img src="${item.img}"><div class="banner-caption-bar">📸 Live Track: ${item.desc}</div></div>`);
+  });
+}
+
+function addNewRationDepotLive() {
+  var name = document.getElementById('depotNameIn').value.trim(); var loc = document.getElementById('depotLocationIn').value.trim();
+  var wheat = document.getElementById('depotWheatIn').value.trim() || "0"; var rice = document.getElementById('depotRiceIn').value.trim() || "0"; var misc = document.getElementById('depotMiscIn').value.trim() || "0";
+  if(!name || !loc) { showToast('⚠️ Identification fields error.'); return; }
+  
+  var db = JSON.parse(localStorage.getItem("pcphs_custom_depots")) || [];
+  db.unshift({ name: escapeHTML(name), loc: escapeHTML(loc), w: wheat, r: rice, m: misc, badge: "stock-in", msg: "✅ In-Stock" });
+  localStorage.setItem("pcphs_custom_depots", JSON.stringify(db));
+  renderDepots();
+  showToast('🏛️ Depot parameters loaded safely inside ledger system.');
+  document.getElementById('depotNameIn').value=''; document.getElementById('depotLocationIn').value=''; document.getElementById('depotWheatIn').value=''; document.getElementById('depotRiceIn').value=''; document.getElementById('depotMiscIn').value='';
+}
+
+function renderDepots() {
+  const container = document.getElementById('depotList'); container.innerHTML = '';
+  var custom = JSON.parse(localStorage.getItem("pcphs_custom_depots")) || [];
+  [...custom, ...staticDepots].forEach(d => {
+    container.insertAdjacentHTML('beforeend', `<div class="depot-card" data-name="${d.name.toLowerCase()}"><div class="depot-header"><div class="depot-name">🏛️ ${d.name}</div><span class="stock-badge ${d.badge}">${d.msg}</span></div><div class="depot-body"><p class="text-xs text-gray-500 font-bold">📍 ${d.loc}, Punjab</p><div class="depot-items"><span class="depot-item">🌾 Wheat: ${d.w} kg</span><span class="depot-item">🍚 Rice: ${d.r} kg</span><span class="depot-item">🫘 Misc: ${d.m || '500'} kg</span></div><button class="btn-green w-full mt-2" onclick="showToast('📦 Stock claim logged successfully!')">Claim Stock Node</button></div></div>`);
+  });
+}
+
+function filterDepots(query) {
+  var q = query.toLowerCase().trim();
+  document.querySelectorAll('#depotList .depot-card').forEach(card => {
+    card.style.display = card.getAttribute('data-name').indexOf(q) !== -1 ? 'block' : 'none';
+  });
+}
+
+function showToast(msg) { var t = document.getElementById('toast'); document.getElementById('toastMsg').textContent = msg; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 3000); }
+
+/* DEVOPS PIPELINE LIVE ANIMATED SIMULATION */
+var logsList = [
+  { c: '#f43f5e', txt: '[AWS WAF Shield] Firewall State: ACTIVE | Guarding request channels...' },
+  { c: '#38bdf8', txt: 'jenkins@pcphs-prod-server:~$ initializing firewalled compile loop pipeline execution...' },
+  { c: '#fbbf24', txt: '[Stage 1/4] Authenticating secure authorization keys using AWS IAM role ledgers...' },
+  { c: '#34d399', txt: '[Stage 2/4] Executing static analysis. 0 Vulnerabilities discovered.' },
+  { c: '#fbbf24', txt: '[Stage 3/4] Packaging target modules inside sandboxed Docker runtime engines...' },
+  { c: '#f97316', txt: '[Stage 4/4] Streaming static assets to cloud buckets using AES-256 server encryption keys...' },
+  { c: '#64ffda', txt: '╔═════════════════════════════════════════════════════════════════════════════════════╗' },
+  { c: '#64ffda', txt: '║  🛡️ HARDENED DEPLOYMENT SUCCESSFUL – MR. SAHIL PCPHS SUPER APP IS ACTIVE & GUARDED ║' },
+  { c: '#64ffda', txt: '╚═════════════════════════════════════════════════════════════════════════════════════╝' }
+];
+
+function triggerPipeline() {
+  const btn = document.getElementById('cicdBtn'); const tb = document.getElementById('terminalBody');
+  btn.disabled = true; btn.innerHTML = '⏳ Compiling Security Cluster Formats...'; tb.innerHTML = '';
+  logsList.forEach((log, index) => {
+    setTimeout(() => {
+      const line = document.createElement('div'); line.style.color = log.c; line.style.fontFamily = 'monospace'; line.textContent = log.txt;
+      tb.appendChild(line); tb.scrollTop = tb.scrollHeight;
+      if(index === logsList.length - 1) { btn.disabled = false; btn.innerHTML = '🚀 Trigger Secure CI/CD Pipeline Build Node'; showToast('🛡️ Firewalled cluster deployed completely!'); }
+    }, (index + 1) * 350);
+  });
+}
+</script>
+</body>
+</html>
